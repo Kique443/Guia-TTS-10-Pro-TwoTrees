@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twotrees TTS-10 Pro · Guía Completa</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=Syne+Mono&display=swap');
+
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #2a2a2a;
+    --accent: #ff5c00;
+    --accent2: #ffb800;
+    --text: #e8e8e8;
+    --muted: #777;
+    --success: #00c9a7;
+    --danger: #ff3d3d;
+    --week1: #ff5c00;
+    --week2: #ffb800;
+    --week3: #00c9a7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,92,0,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* NAV */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin: 32px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 32px;
+  }
+  .toc-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+  }
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    transition: color 0.2s;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .toc a:hover { color: var(--text); }
+  .toc a::before {
+    content: attr(data-num);
+    color: var(--accent);
+    font-size: 10px;
+    min-width: 18px;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-top: 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(255,92,0,0.1);
+    border: 1px solid rgba(255,92,0,0.3);
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 2px;
+  }
+  .section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  /* SUBSECTIONS */
+  .subsection {
+    margin-top: 28px;
+  }
+  .subsection h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subsection h3::before {
+    content: '▸';
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* PROSE */
+  p {
+    color: #c8c8c8;
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  /* STEPS */
+  .steps {
+    counter-reset: step;
+    margin: 16px 0;
+  }
+  .step {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 0 14px;
+    margin-bottom: 16px;
+    align-items: start;
+  }
+  .step::before {
+    content: counter(step);
+    background: var(--accent);
+    color: #000;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 12px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { color: #c8c8c8; font-size: 14px; line-height: 1.7; }
+  .step-content strong { color: var(--text); }
+
+  /* CODE */
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-size: 12.5px;
+    color: var(--accent2);
+  }
+  .code-block {
+    background: #111;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 2px;
+    margin: 14px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent2);
+    line-height: 1.8;
+    white-space: pre;
+  }
+
+  /* TABLES */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 11px 16px;
+    font-size: 13px;
+    color: #c8c8c8;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,92,0,0.04); }
+  td:first-child { font-weight: 600; color: var(--text); }
+  .good { color: var(--success); font-weight: 600; }
+  .bad { color: var(--danger); font-weight: 600; }
+  .note { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+  /* CALLOUTS */
+  .callout {
+    padding: 16px 20px;
+    border-radius: 3px;
+    margin: 18px 0;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .callout-warn {
+    background: rgba(255,184,0,0.07);
+    border-left: 3px solid var(--accent2);
+    color: #d4b86a;
+  }
+  .callout-danger {
+    background: rgba(255,61,61,0.07);
+    border-left: 3px solid var(--danger);
+    color: #e08080;
+  }
+  .callout-tip {
+    background: rgba(0,201,167,0.07);
+    border-left: 3px solid var(--success);
+    color: #7ecfc3;
+  }
+  .callout strong { color: var(--text); }
+
+  /* FORMULA */
+  .formula {
+    background: #111;
+    border: 1px dashed var(--border);
+    padding: 14px 20px;
+    margin: 14px 0;
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--success);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    margin: 24px 0;
+  }
+  .roadmap-week {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .roadmap-week-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .w1 .roadmap-week-header { background: rgba(255,92,0,0.1); border-bottom: 1px solid rgba(255,92,0,0.2); }
+  .w2 .roadmap-week-header { background: rgba(255,184,0,0.08); border-bottom: 1px solid rgba(255,184,0,0.2); }
+  .w3 .roadmap-week-header { background: rgba(0,201,167,0.07); border-bottom: 1px solid rgba(0,201,167,0.2); }
+  .week-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .w1 .week-badge { background: var(--accent); color: #000; }
+  .w2 .week-badge { background: var(--accent2); color: #000; }
+  .w3 .week-badge { background: var(--success); color: #000; }
+  .week-title { font-size: 15px; font-weight: 700; }
+  .roadmap-week-body {
+    padding: 16px 20px;
+    background: var(--surface);
+  }
+  .task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: #c0c0c0;
+    line-height: 1.6;
+    align-items: flex-start;
+  }
+  .task::before {
+    content: '□';
+    font-size: 14px;
+    color: var(--muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .task strong { color: var(--text); }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* BADGE INLINE */
+  .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .badge-orange { background: rgba(255,92,0,0.15); color: var(--accent); border: 1px solid rgba(255,92,0,0.3); }
+  .badge-yellow { background: rgba(255,184,0,0.15); color: var(--accent2); border: 1px solid rgba(255,184,0,0.3); }
+  .badge-green { background: rgba(0,201,167,0.12); color: var(--success); border: 1px solid rgba(0,201,167,0.3); }
+  .badge-red { background: rgba(255,61,61,0.1); color: var(--danger); border: 1px solid rgba(255,61,61,0.3); }
+
+  /* GRID 2 */
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 16px 18px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .card p { font-size: 13px; margin-bottom: 0; color: #b0b0b0; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 32px 20px 24px; }
+    .hero h1 { font-size: 26px; }
+    .container { padding: 0 16px 60px; }
+    .toc { grid-template-columns: 1fr; }
+    .grid2 { grid-template-columns: 1fr; }
+    .code-block { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Guía de operación completa</div>
+  <h1>Twotrees <span>TTS-10 Pro</span><br>+ LaserGRBL v7.12</h1>
+  <div class="hero-sub">Compilado · Categorizado · Listo para imprimir</div>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <nav class="toc">
+    <div class="toc-title">Contenido</div>
+    <a href="#s1" data-num="01">Conceptos fundamentales</a>
+    <a href="#s2" data-num="02">Calibración del foco</a>
+    <a href="#s3" data-num="03">LaserGRBL · Interfaz y flujo</a>
+    <a href="#s4" data-num="04">Parámetros de grabado</a>
+    <a href="#s5" data-num="05">Materiales: qué podés usar</a>
+    <a href="#s6" data-num="06">Patas extendibles</a>
+    <a href="#s7" data-num="07">Accesorio rotary (rodillos)</a>
+    <a href="#s8" data-num="08">Seguridad</a>
+    <a href="#s9" data-num="09">Hoja de ruta semana a semana</a>
+  </nav>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Conceptos fundamentales</h2>
+    </div>
+    <p>Antes de entender cualquier menú o parámetro, hay que internalizar la lógica del láser. Todo lo que hacés en el software es una variación de tres variables: <strong>potencia</strong>, <strong>velocidad</strong> y <strong>pasadas</strong>. Una vez que entendés cómo interactúan, el resto viene solo.</p>
+
+    <div class="subsection">
+      <h3>El triángulo de control</h3>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Power (Potencia)</div>
+          <p>Cuánta energía emite el láser. Se expresa en porcentaje. A mayor potencia, más quema. La TTS-10 Pro tiene 10W ópticos reales.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Speed (Velocidad)</div>
+          <p>Qué tan rápido se mueve el cabezal. En LaserGRBL se mide en <strong>mm/min</strong>. A menor velocidad, más tiempo de exposición sobre el mismo punto = más grabado.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Passes (Pasadas)</div>
+          <p>Cuántas veces recorre el diseño completo. Útil para cortar materiales gruesos que en una sola pasada no se atraviesan.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">La regla clave</div>
+          <p>Grabar y cortar son exactamente lo mismo. Solo cambian los valores: potencia alta + velocidad baja + más pasadas = corte.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>El foco: la variable invisible más importante</h3>
+      <p>El láser no es un rayo paralelo. Es un haz que se estrecha hasta un punto mínimo (el foco) y después se vuelve a abrir, como una lupa bajo el sol. Si el material no está exactamente en ese punto focal, el rayo llega difuso, la energía se dispersa y el resultado es una grabación borrosa y débil. La calibración del foco es el paso que más diferencia hace en la calidad del grabado.</p>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Calibración del foco</h2>
+    </div>
+    <p>La TTS-10 Pro viene con una <strong>galga de enfoque</strong> (una pieza física en la caja, generalmente de acrílico o aluminio). No es opcional: usarla cada vez que cambiás el material es el hábito más importante que podés desarrollar.</p>
+
+    <div class="steps">
+      <div class="step"><div class="step-content"><strong>Apagá la máquina</strong> y posicioná el cabezal sobre el área de trabajo donde va a estar el material.</div></div>
+      <div class="step"><div class="step-content"><strong>Colocá el material</strong> sobre la superficie de trabajo y ponés la galga de enfoque encima del material, bajo el módulo láser.</div></div>
+      <div class="step"><div class="step-content"><strong>Aflojá el tornillo Allen</strong> lateral que fija el módulo láser al soporte del cabezal. Bajá el módulo suavemente hasta que su base toque la galga.</div></div>
+      <div class="step"><div class="step-content"><strong>Apretá el tornillo</strong> para fijar el módulo en esa posición. Retirá la galga. El foco está calibrado.</div></div>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>Regla práctica:</strong> Cada vez que cambiás el material (diferente espesor, diferente tipo de superficie) o usás las patas extendibles con un objeto de altura diferente, necesitás repetir este proceso. Son 30 segundos que salvan el trabajo.
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>LaserGRBL · Interfaz y flujo de trabajo</h2>
+    </div>
+
+    <div class="subsection">
+      <h3>Las tres zonas de la interfaz</h3>
+      <p>La pantalla de LaserGRBL se divide en tres áreas que conviene identificar desde el principio. El <strong>panel izquierdo</strong> es tu volante: tiene los controles de conexión, los botones de movimiento manual del cabezal y los controles de inicio/pausa/stop. El <strong>área central</strong> es la previsualización del diseño sobre una cuadrícula que simula el área de trabajo. La <strong>consola inferior</strong> es el canal de comunicación directo con la máquina: ahí aparecen los errores, el estado, y podés escribir comandos GRBL manualmente.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Flujo de trabajo completo (en orden)</h3>
+      <div class="steps">
+        <div class="step"><div class="step-content"><strong>Conectar.</strong> Enchufá el USB, encendé la máquina. En el panel izquierdo, seleccioná el puerto COM disponible y la velocidad <code>115200</code> baudios. Hacé clic en el botón de conexión. La consola debe mostrar <code>Grbl 1.1</code> o similar.</div></div>
+        <div class="step"><div class="step-content"><strong>Home / Origen.</strong> Presioná el botón de Home (casita) para que la máquina vaya a su posición de referencia. A partir de ahí todos los movimientos son predecibles.</div></div>
+        <div class="step"><div class="step-content"><strong>Calibrá el foco</strong> con la galga sobre el material que vas a usar. Es el paso que más impacta en la calidad.</div></div>
+        <div class="step"><div class="step-content"><strong>Importá el archivo</strong> desde File → Open File (o arrastrás la imagen). Aparece el asistente de importación donde configurás todos los parámetros de grabado.</div></div>
+        <div class="step"><div class="step-content"><strong>Configurá los parámetros</strong> en el asistente: modo de conversión, resolución, tamaño y potencia/velocidad. Ver sección 04 para los valores recomendados.</div></div>
+        <div class="step"><div class="step-content"><strong>Posicioná el diseño</strong> en el área de previsualización. Podés arrastrarlo para ubicarlo en el lugar correcto del área de trabajo.</div></div>
+        <div class="step"><div class="step-content"><strong>Iniciá el grabado</strong> con el botón Play (triángulo). Nunca te alejes mientras la máquina está en operación.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>El asistente de importación: los modos de conversión</h3>
+      <p>Cuando abrís una imagen, LaserGRBL te pregunta cómo quiere "traducir" los tonos de gris de la imagen al movimiento del láser. Esta elección determina la calidad del resultado más que cualquier otro parámetro.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Modo</th><th>Cómo funciona</th><th>Cuándo usarlo</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Line to Line / 1-bit</td>
+              <td>Convierte todo a blanco o negro puro. Sin grises.</td>
+              <td>Logos, texto, vectores simples como el sol de la bandera.</td>
+            </tr>
+            <tr>
+              <td>Floyd-Steinberg (Dithering)</td>
+              <td>Simula grises con patrones de puntos, como diarios impresos.</td>
+              <td>Fotos cuando se prefiere aspecto puntillista. Puede verse granulado.</td>
+            </tr>
+            <tr>
+              <td>Grayscale / Vectorial Grayscale</td>
+              <td>Varía la potencia del láser según el tono: oscuro = más potencia, claro = menos.</td>
+              <td><strong>Fotos y retratos como el Snoopy.</strong> Mejor calidad fotográfica. Requiere modo PWM activo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>El campo <strong>"Line per mm"</strong> controla la resolución. Un valor de <code>10</code> líneas/mm es alta resolución (bueno para fotos con detalle). Un valor de <code>5</code> es más grueso y rápido (adecuado para diseños simples). Para empezar, <strong>7 líneas/mm</strong> es un excelente punto medio.</p>
+    </div>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Parámetros de grabado y corte</h2>
+    </div>
+
+    <div class="subsection">
+      <h3>Power Min y Power Max: qué significa cada uno</h3>
+      <p>En LaserGRBL vas a ver siempre dos valores de potencia. El <strong>Power Max</strong> es la potencia aplicada sobre los píxeles más oscuros de la imagen. El <strong>Power Min</strong> es la potencia aplicada sobre los píxeles más claros. En modo Grayscale, la máquina interpola automáticamente todos los tonos intermedios entre esos dos valores. Si ponés Min en 0% y Max en 70%, el fondo blanco no se toca y el negro puro se graba al 70%. Si subís el mínimo a 20%, el fondo también queda levemente grabado, lo que puede sumar textura o restar contraste según el caso.</p>
+    </div>
+
+    <div class="subsection">
+      <h3>Tabla de parámetros de inicio por material</h3>
+      <div class="callout callout-tip">
+        <strong>Antes de grabar cualquier pieza final:</strong> Hacé siempre una prueba de matriz. Grabá cuadraditos de 10×10mm con distintas combinaciones de potencia y velocidad. Guardá esa tabla como tu referencia personal. Vale mucho más que cualquier tabla genérica.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Material</th><th>Operación</th><th>Power Min</th><th>Power Max</th><th>Speed (mm/min)</th><th>Pasadas</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Madera / MDF 3mm</td>
+              <td>Grabado foto</td>
+              <td>0%</td>
+              <td>70%</td>
+              <td>3000</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Madera / MDF 3mm</td>
+              <td>Corte</td>
+              <td>85%</td>
+              <td>85%</td>
+              <td>500</td>
+              <td>2–3</td>
+            </tr>
+            <tr>
+              <td>Madera / MDF 5mm</td>
+              <td>Corte</td>
+              <td>90%</td>
+              <td>90%</td>
+              <td>300</td>
+              <td>4–5</td>
+            </tr>
+            <tr>
+              <td>Cuero natural</td>
+              <td>Grabado</td>
+              <td>0%</td>
+              <td>45%</td>
+              <td>4000</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Aluminio anodizado</td>
+              <td>Grabado</td>
+              <td>0%</td>
+              <td>85%</td>
+              <td>2500</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Pizarra (slate)</td>
+              <td>Grabado</td>
+              <td>0%</td>
+              <td>75%</td>
+              <td>2500</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Papel / Cartón</td>
+              <td>Corte</td>
+              <td>20%</td>
+              <td>20%</td>
+              <td>6000</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Corcho</td>
+              <td>Grabado</td>
+              <td>0%</td>
+              <td>40%</td>
+              <td>4000</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Bambú</td>
+              <td>Grabado</td>
+              <td>0%</td>
+              <td>65%</td>
+              <td>3000</td>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px; color: var(--muted);">Todos estos valores son puntos de partida. La potencia real varía según el desgaste del módulo, la temperatura ambiente y las características exactas del material. Siempre probá en un recorte antes de la pieza final.</p>
+    </div>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Materiales: qué podés y no podés usar</h2>
+    </div>
+
+    <div class="subsection">
+      <h3>Materiales compatibles</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Material</th><th>Grabado</th><th>Corte</th><th>Observaciones</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Madera (MDF, pino, balsa)</td>
+              <td class="good">✓ Excelente</td>
+              <td class="good">✓ Hasta 8mm</td>
+              <td>El material más versátil para empezar</td>
+            </tr>
+            <tr>
+              <td>Cuero natural</td>
+              <td class="good">✓ Excelente</td>
+              <td class="good">✓</td>
+              <td>Resultado muy elegante. No usar cuero sintético (PVC)</td>
+            </tr>
+            <tr>
+              <td>Bambú</td>
+              <td class="good">✓ Muy bueno</td>
+              <td class="good">✓</td>
+              <td>Similar a la madera, responde muy bien</td>
+            </tr>
+            <tr>
+              <td>Corcho</td>
+              <td class="good">✓ Bueno</td>
+              <td class="good">✓</td>
+              <td>Potencia baja, se quema rápido</td>
+            </tr>
+            <tr>
+              <td>Papel y cartón</td>
+              <td class="good">✓</td>
+              <td class="good">✓</td>
+              <td>Potencia muy baja. Cuidado con incendio</td>
+            </tr>
+            <tr>
+              <td>Tela (algodón, jeans)</td>
+              <td class="good">✓</td>
+              <td>⚠ Limitado</td>
+              <td>Bueno para personalizar ropa y accesorios</td>
+            </tr>
+            <tr>
+              <td>Aluminio anodizado</td>
+              <td class="good">✓ Excelente</td>
+              <td class="bad">✗</td>
+              <td>El láser elimina la capa de anodizado. Resultado muy preciso</td>
+            </tr>
+            <tr>
+              <td>Pizarra (slate)</td>
+              <td class="good">✓ Muy bueno</td>
+              <td class="bad">✗</td>
+              <td>El contraste blanco sobre negro es muy llamativo</td>
+            </tr>
+            <tr>
+              <td>Vidrio esmerilado / pintado</td>
+              <td class="good">✓</td>
+              <td class="bad">✗</td>
+              <td>El vidrio transparente no funciona con láser de diodo</td>
+            </tr>
+            <tr>
+              <td>Acrílico fundido (cast)</td>
+              <td class="good">✓</td>
+              <td class="good">✓</td>
+              <td>Solo cast acrylic. El extruido no da buenos resultados</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Materiales prohibidos: nunca usar</h3>
+      <div class="callout callout-danger">
+        <strong>PELIGRO — Gases tóxicos.</strong> Los siguientes materiales al quemarse liberan gases extremadamente peligrosos (ácido clorhídrico, cianuro). No son negociables.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Material</th><th>Motivo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PVC (policloruro de vinilo)</td><td>Libera ácido clorhídrico. Daño respiratorio grave y corroe la máquina.</td></tr>
+            <tr><td>Policarbonato (PC)</td><td>No corta bien y libera compuestos tóxicos.</td></tr>
+            <tr><td>ABS</td><td>Libera partículas cancerígenas y estireno.</td></tr>
+            <tr><td>Espuma de poliestireno (telgopor)</td><td>Libera cianuro de hidrógeno. Extremadamente tóxico.</td></tr>
+            <tr><td>Plástico desconocido</td><td>Si no sabés con certeza qué plástico es, no lo uses. Nunca.</td></tr>
+            <tr><td>Fibra de carbono</td><td>Las partículas son conductoras y dañan la electrónica.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Patas extendibles: instalación correcta</h2>
+    </div>
+    <p>Las patas extendibles tienen dos propósitos: dan espacio libre debajo de la máquina para colocar objetos más altos (cajas, tablas gruesas, superficies de muebles), y elevan la máquina si necesitás trabajar sobre una superficie fija elevada.</p>
+
+    <div class="steps">
+      <div class="step"><div class="step-content"><strong>Apagá y desconectá</strong> la máquina antes de cualquier intervención mecánica.</div></div>
+      <div class="step"><div class="step-content"><strong>Atornillá las patas extendibles</strong> en los mismos puntos de montaje que las patas originales. Son 4 puntos de apoyo. Asegurate de que cada tornillo quede bien ajustado sin juego.</div></div>
+      <div class="step"><div class="step-content"><strong>Nivelá la máquina</strong> con un nivel de burbuja o la app del celular (buscar "nivel" o "nivel de burbuja"). Si la máquina está inclinada aunque sea 2°, el foco no va a ser uniforme en toda el área de trabajo: una esquina va a salir más nítida que la opuesta.</div></div>
+      <div class="step"><div class="step-content"><strong>Recalibrá el foco</strong> con la galga. Las patas en sí no cambian la distancia focal, pero si vas a poner un objeto más alto que el nivel del suelo, esa diferencia de altura sí la cambia.</div></div>
+    </div>
+
+    <div class="callout callout-tip">
+      <strong>Regla de oro:</strong> Las patas no cambian la distancia entre el módulo y el suelo. Lo que cambia es la altura libre disponible debajo. Si el objeto que colocás tiene diferente altura al material anterior, la distancia focal cambia y hay que recalibrar.
+    </div>
+  </section>
+
+  <!-- S7 -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Accesorio rotary (rodillos)</h2>
+    </div>
+    <p>El rotary es el accesorio que permite grabar sobre objetos cilíndricos: vasos, botellas, mates, tazas. La lógica es elegante: el motor del eje Y, que normalmente mueve el cabezal hacia adelante y atrás, ahora en cambio <strong>gira el objeto</strong>. El láser se mueve solo en X (de lado a lado) mientras el objeto rota debajo.</p>
+    <p>El desafío técnico es que el software necesita saber cuánto tiene que girar el motor para que en la superficie del objeto se recorra exactamente 1mm. Ese cálculo depende del diámetro del objeto: un vaso angosto rota más para recorrer la misma distancia superficial que un vaso ancho.</p>
+
+    <div class="subsection">
+      <h3>Conexión física: paso a paso</h3>
+      <div class="steps">
+        <div class="step"><div class="step-content"><strong>Apagá la máquina.</strong> Nunca conectes ni desconectes motores con la máquina encendida.</div></div>
+        <div class="step"><div class="step-content"><strong>Desconectá el conector de 4 pines del motor Y</strong> de la placa controladora. Está etiquetado como "Y" en la placa.</div></div>
+        <div class="step"><div class="step-content"><strong>Conectá el cable del rotary</strong> en ese mismo puerto.</div></div>
+        <div class="step"><div class="step-content"><strong>Colocá el objeto</strong> sobre los rodillos. Ajustá la separación entre los rodillos para que el objeto esté estable pero gire libremente cuando lo empujás con la mano. Los rodillos deben tener contacto firme con el objeto.</div></div>
+        <div class="step"><div class="step-content"><strong>Medí el diámetro del objeto</strong> con un calibre o regla. Este valor lo vas a necesitar en el software.</div></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Configuración en LaserGRBL v7: el parámetro $101</h3>
+      <p>LaserGRBL no tiene un menú visual de rotary como LightBurn. La configuración se hace modificando directamente el parámetro <code>$101</code>, que define cuántos pasos del motor del eje Y equivalen a 1mm de movimiento.</p>
+
+      <div class="steps">
+        <div class="step"><div class="step-content">Con la máquina conectada, escribí <code>$$</code> en la consola y presioná Enter. Aparece la lista de todos los parámetros. <strong>Anotá el valor actual de $101</strong> (generalmente ~80 en la TTS-10 Pro). Necesitás ese dato para restaurarlo después.</div></div>
+        <div class="step"><div class="step-content">Calculá el nuevo valor usando la fórmula:</div></div>
+      </div>
+
+      <div class="formula">nuevo $101 = (valor original $101 × diámetro del rodillo × π) / (diámetro del objeto × π)<br><br>→ simplificado: nuevo $101 = ($101 original × diámetro del rodillo) / diámetro del objeto</div>
+
+      <p>Si no conocés el diámetro exacto del rodillo de tu accesorio, buscalo en las instrucciones que vinieron con el accesorio rotary, o medilo directamente con un calibre.</p>
+
+      <div class="steps">
+        <div class="step" style="counter-increment: step 2"><div class="step-content">Escribí en la consola: <code>$101=VALOR_CALCULADO</code> y presioná Enter. La máquina confirma el cambio.</div></div>
+        <div class="step"><div class="step-content"><strong>Prueba de calibración:</strong> Grabá un rectángulo de exactamente 50mm × 20mm. Medí el resultado en el objeto. Si el lado vertical (dependiente de la rotación) mide más o menos de 50mm, ajustá el valor de $101 proporcionalmente hasta que la escala sea exacta.</div></div>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>Cuando termines de usar el rotary:</strong> Reconectá el motor Y original, y restaurá el valor original de $101 escribiendo en la consola: <code>$101=80</code> (o el valor que anotaste en el paso 1). Si olvidás hacer esto, todos los grabados planos van a salir con escala incorrecta.
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3>Foco con el rotary</h3>
+      <p>Necesitás recalibrar el foco también con el rotary, porque la altura de la superficie del objeto cilíndrico es diferente a la altura de una superficie plana. Usá la galga de enfoque apoyada sobre la parte superior del objeto ya colocado en los rodillos, y ajustá el módulo hasta que toque la galga.</p>
+    </div>
+  </section>
+
+  <!-- S8 -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Seguridad: lo no negociable</h2>
+    </div>
+    <div class="callout callout-danger">
+      <strong>El láser de la TTS-10 Pro puede causar ceguera permanente instantánea.</strong> Nunca mirés el rayo directamente ni lo apuntés hacia personas, animales o superficies reflectivas sin las gafas de protección puestas. Las gafas que vienen con la máquina son específicas para la longitud de onda del láser. Usarlas siempre, sin excepción.
+    </div>
+
+    <div class="subsection">
+      <h3>Checklist de seguridad antes de cada sesión</h3>
+      <div class="steps">
+        <div class="step"><div class="step-content"><strong>Ventilación:</strong> Trabajá siempre con ventilación. Abrí una ventana o usá extractor. Todos los materiales al quemarse generan partículas, incluso los "seguros".</div></div>
+        <div class="step"><div class="step-content"><strong>Gafas puestas:</strong> Antes de encender el láser, las gafas de protección tienen que estar en tu cara. No en la mesa, no colgadas del cuello.</div></div>
+        <div class="step"><div class="step-content"><strong>Nunca dejes la máquina sola:</strong> El grabado láser puede encender incendios. Siempre estar presente. Tené un paño húmedo o extintor accesible cerca.</div></div>
+        <div class="step"><div class="step-content"><strong>Verificá el material:</strong> Si no sabés con certeza qué es el material, no lo uses. Especialmente con plásticos.</div></div>
+        <div class="step"><div class="step-content"><strong>Superficie libre:</strong> Asegurate de que no haya materiales inflamables cerca del área de trabajo (papeles sueltos, trapos, etc.).</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9 -->
+  <section class="section" id="s9">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Hoja de ruta semana a semana</h2>
+    </div>
+    <p>Esta es la progresión recomendada para que cada semana construyas sobre lo que aprendiste la anterior, sin saltear pasos que después cuestan caro en errores.</p>
+
+    <div class="roadmap">
+
+      <div class="roadmap-week w1">
+        <div class="roadmap-week-header">
+          <span class="week-badge">Semana 1</span>
+          <span class="week-title">Experimentar y entender la máquina · Estás acá ahora</span>
+        </div>
+        <div class="roadmap-week-body">
+          <div class="task"><span><strong>Calibrá el foco correctamente</strong> con la galga por primera vez. Grabá el mismo diseño con y sin foco para ver la diferencia.</span></div>
+          <div class="task"><span><strong>Armá tu tabla de pruebas de materiales.</strong> Tomá un trozo de madera o MDF y grabá una grilla de cuadrados 10×10mm variando la potencia y velocidad sistemáticamente. Anotá los valores junto a cada cuadrado.</span></div>
+          <div class="task"><span><strong>Probá los tres modos de conversión</strong> con la misma imagen (Line to Line, Dithering, Grayscale) para ver la diferencia visual en el resultado.</span></div>
+          <div class="task"><span><strong>Explorá la consola GRBL:</strong> Escribí <code>$$</code> y revisá todos los parámetros. Anotá el valor de $101 en algún lugar seguro.</span></div>
+          <div class="task"><span><strong>Probá al menos 3 materiales diferentes:</strong> madera, cartón y algo más que tengas disponible (corcho, cuero, etc.).</span></div>
+        </div>
+      </div>
+
+      <div class="roadmap-week w2">
+        <div class="roadmap-week-header">
+          <span class="week-badge">Semana 2</span>
+          <span class="week-title">Dominar los parámetros y empezar con accesorios</span>
+        </div>
+        <div class="roadmap-week-body">
+          <div class="task"><span><strong>Instalá las patas extendibles</strong> siguiendo el procedimiento de la sección 06. Nivelá con app del celular. Recalibrá el foco.</span></div>
+          <div class="task"><span><strong>Primer grabado con rotary.</strong> Seguí el procedimiento completo de la sección 07. Empezá con un objeto cilíndrico de superficie regular (un vaso de vidrio, una botella, un mate).</span></div>
+          <div class="task"><span><strong>Perfeccioná la calibración del rotary</strong> haciendo la prueba del rectángulo de 50mm hasta que la escala sea exacta.</span></div>
+          <div class="task"><span><strong>Probá aluminio anodizado:</strong> conseguí una chapa de aluminio anodizado negro (se consiguen baratas en tiendas de herrajes o electrónica). Es un material que impresiona mucho por el resultado.</span></div>
+          <div class="task"><span><strong>Empezá a entender el corte:</strong> Cortá formas simples en MDF de 3mm ajustando potencia y pasadas.</span></div>
+        </div>
+      </div>
+
+      <div class="roadmap-week w3">
+        <div class="roadmap-week-header">
+          <span class="week-badge">Semana 3</span>
+          <span class="week-title">Proyectos completos y refinamiento</span>
+        </div>
+        <div class="roadmap-week-body">
+          <div class="task"><span><strong>Primer proyecto de punta a punta:</strong> Diseñá algo que tenga valor real para vos o para regalar. Grabado en cuero, corte en madera, o grabado en rotary sobre un objeto de uso cotidiano.</span></div>
+          <div class="task"><span><strong>Aprendé a usar archivos SVG</strong> en lugar de solo imágenes. Los vectores permiten cortes precisos y grabados de texto muy nítidos sin pixelarse.</span></div>
+          <div class="task"><span><strong>Considerá LightBurn para el rotary:</strong> Si el rotary con LaserGRBL te resulta complicado, LightBurn tiene 30 días de prueba gratuita y tiene un menú de rotary mucho más visual e intuitivo.</span></div>
+          <div class="task"><span><strong>Expandí tu catálogo de materiales:</strong> Pizarra, bambú, tela, vidrio esmerilado. Hacé la prueba de matriz en cada uno y agregalo a tu tabla personal de parámetros.</span></div>
+          <div class="task"><span><strong>Revisá el mantenimiento básico:</strong> Limpiá la lente del módulo láser con un hisopo y alcohol isopropílico. Una lente sucia reduce drásticamente la potencia y la nitidez.</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout callout-tip">
+      <strong>El consejo más importante de todo este documento:</strong> Construí tu propia tabla de parámetros desde el primer día. Cada vez que encontrás un material nuevo, hacés la prueba de matriz, anotás los valores que funcionaron, y lo agregás. En 3 semanas vas a tener una referencia personal que ninguna guía de internet puede reemplazar, porque refleja exactamente tu máquina, tu módulo y tus condiciones de trabajo.
+    </div>
+  </section>
+
+  <hr>
+  <p style="text-align:center; color: var(--muted); font-size:12px; font-family: 'IBM Plex Mono', monospace;">Twotrees TTS-10 Pro · LaserGRBL v7.12.0 · Compilado para uso personal</p>
+
+</div>
+</body>
+</html>
